@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC Training Institute — Student Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16233F;
+    --navy-deep:#0D1730;
+    --gold:#C9A227;
+    --gold-soft:#E7CE7B;
+    --paper:#F6F4EE;
+    --card:#FFFFFF;
+    --ink:#20263A;
+    --ink-soft:#5B6377;
+    --line:#DDD8C9;
+    --danger:#B4482F;
+    --success:#3E7A4C;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(22,35,63,0.06) 1px, transparent 0);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Lora',serif; margin:0; }
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header.site-head{
+    background:var(--navy);
+    color:#fff;
+    border-bottom:3px solid var(--gold);
+  }
+  .head-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:22px 24px 18px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .crest{
+    width:52px;height:52px;flex:none;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Lora',serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--gold-soft);
+    letter-spacing:0.5px;
+  }
+  .head-text h1{
+    font-size:1.55rem;
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  .head-text p{
+    margin:4px 0 0;
+    font-size:0.82rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+  }
+
+  nav.site-nav{
+    background:var(--navy-deep);
+  }
+  nav.site-nav ul{
+    max-width:1100px;
+    margin:0 auto;
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    padding:0 24px;
+  }
+  nav.site-nav a{
+    display:block;
+    padding:12px 18px;
+    text-decoration:none;
+    color:#D8DCE8;
+    font-size:0.88rem;
+    font-weight:500;
+    letter-spacing:0.3px;
+    border-bottom:2px solid transparent;
+    transition:color .18s ease, border-color .18s ease, background .18s ease;
+  }
+  nav.site-nav a:hover,
+  nav.site-nav a:focus-visible{
+    color:#fff;
+    border-bottom-color:var(--gold);
+    background:rgba(255,255,255,0.04);
+    outline:none;
+  }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:36px 24px 60px;
+    display:grid;
+    gap:34px;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    background:var(--navy);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:3px;
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--navy);
+  }
+  .section-sub{
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin-top:6px;
+  }
+
+  /* ---------- Form Card ---------- */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    box-shadow:0 1px 2px rgba(22,35,63,0.05), 0 10px 30px -18px rgba(22,35,63,0.35);
+  }
+  .form-card{
+    padding:30px 30px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .form-card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:5px;
+    background:linear-gradient(90deg,var(--gold),var(--navy) 70%);
+  }
+
+  .field-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 24px;
+    margin-top:22px;
+  }
+  .field{ display:flex; flex-direction:column; gap:6px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{
+    font-size:0.83rem;
+    font-weight:600;
+    color:var(--navy);
+    letter-spacing:0.2px;
+  }
+  .field label .req{ color:var(--danger); margin-left:2px; }
+
+  input[type=text],
+  input[type=email],
+  input[type=tel],
+  input[type=date],
+  select,
+  textarea{
+    font-family:'Inter',sans-serif;
+    font-size:0.95rem;
+    padding:10px 12px;
+    border:1px solid #C9C4B2;
+    border-radius:7px;
+    background:#FDFCF9;
+    color:var(--ink);
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    width:100%;
+  }
+  textarea{ resize:vertical; min-height:64px; }
+  input:hover, select:hover, textarea:hover{ border-color:var(--navy); }
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,162,39,0.25);
+    background:#fff;
+  }
+
+  .radio-row, .checkbox-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    padding-top:2px;
+  }
+  .radio-row label, .checkbox-row label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:500;
+    font-size:0.9rem;
+    color:var(--ink);
+    background:#FDFCF9;
+    border:1px solid #C9C4B2;
+    padding:7px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:border-color .16s ease, background .16s ease, color .16s ease;
+  }
+  .radio-row label:hover, .checkbox-row label:hover{
+    border-color:var(--navy);
+    background:#F1EEE2;
+  }
+  .radio-row input, .checkbox-row input{ accent-color:var(--navy); }
+
+  .error-text{
+    font-size:0.78rem;
+    color:var(--danger);
+    min-height:16px;
+    font-weight:500;
+  }
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea{
+    border-color:var(--danger);
+    box-shadow:0 0 0 3px rgba(180,72,47,0.15);
+  }
+
+  .form-actions{
+    display:flex;
+    gap:14px;
+    margin-top:28px;
+    padding-top:20px;
+    border-top:1px dashed var(--line);
+  }
+  button{
+    font-family:'Inter',sans-serif;
+    font-size:0.92rem;
+    font-weight:700;
+    letter-spacing:0.3px;
+    padding:12px 26px;
+    border-radius:7px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease, background .16s ease, border-color .16s ease, color .16s ease;
+  }
+  button:active{ transform:translateY(1px); }
+  .btn-submit{
+    background:var(--navy);
+    color:#fff;
+  }
+  .btn-submit:hover{
+    background:var(--navy-deep);
+    box-shadow:0 6px 16px -6px rgba(22,35,63,0.55);
+  }
+  .btn-reset{
+    background:transparent;
+    color:var(--navy);
+    border-color:var(--navy);
+  }
+  .btn-reset:hover{
+    background:var(--navy);
+    color:#fff;
+  }
+
+  .banner{
+    margin-top:18px;
+    padding:12px 16px;
+    border-radius:7px;
+    font-size:0.88rem;
+    font-weight:600;
+    display:none;
+    align-items:center;
+    gap:8px;
+  }
+  .banner.show{ display:flex; }
+  .banner.success{ background:#E7F1E9; color:var(--success); border:1px solid #BFDCC5; }
+
+  /* ---------- Register / Table ---------- */
+  .register-card{ padding:26px 26px 30px; }
+  .register-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .count-badge{
+    font-family:'Space Mono',monospace;
+    font-size:0.78rem;
+    color:var(--navy);
+    background:var(--gold-soft);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .table-wrap{ overflow-x:auto; }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:760px;
+    font-size:0.88rem;
+  }
+  thead th{
+    text-align:left;
+    background:var(--navy);
+    color:#fff;
+    font-family:'Space Mono',monospace;
+    font-weight:700;
+    font-size:0.72rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:11px 12px;
+  }
+  thead th:first-child{ border-top-left-radius:6px; }
+  thead th:last-child{ border-top-right-radius:6px; }
+  tbody td{
+    padding:11px 12px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  tbody tr:nth-child(even){ background:#FBFAF5; }
+  tbody tr:hover{ background:#F1EEE2; }
+  .pill{
+    display:inline-block;
+    background:#EFE7C9;
+    color:var(--navy);
+    border-radius:20px;
+    padding:2px 9px;
+    font-size:0.76rem;
+    font-weight:600;
+    margin:1px 3px 1px 0;
+  }
+  .empty-row td{
+    text-align:center;
+    color:var(--ink-soft);
+    font-style:italic;
+    padding:26px;
+  }
+  .id-tag{
+    font-family:'Space Mono',monospace;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site-foot{
+    background:var(--navy-deep);
+    color:#B9C0D4;
+    margin-top:10px;
+  }
+  .foot-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:26px 24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.82rem;
+  }
+  .foot-inner strong{ color:#fff; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    .field-grid{ grid-template-columns:1fr; }
+    .head-text h1{ font-size:1.25rem; }
+    nav.site-nav ul{ justify-content:flex-start; }
+    .form-card, .register-card{ padding:22px 18px; }
+    .form-actions{ flex-direction:column; }
+    button{ width:100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-inner">
+    <div class="crest">ABC</div>
+    <div class="head-text">
+      <h1>ABC Training Institute</h1>
+      <p>Skill &middot; Craft &middot; Career</p>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#register-form">Courses</a></li>
+    <li><a href="#register-form">Admissions</a></li>
+    <li><a href="#roster">Registered Students</a></li>
+    <li><a href="#top">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+
+  <section aria-labelledby="form-heading">
+    <span class="eyebrow">Admissions Desk</span>
+    <h2 class="section-title" id="form-heading">Student Registration Form</h2>
+    <p class="section-sub">Fill in the details below. Fields marked <span style="color:#B4482F;font-weight:600;">*</span> are required. Applicants must be over 18.</p>
+
+    <form class="card form-card" id="register-form" novalidate>
+
+      <div class="field-grid">
+
+        <div class="field" data-field="fullName">
+          <label for="fullName">Full Name<span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Arun Kumar" autocomplete="name">
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">Email<span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="mobile">
+          <label for="mobile">Mobile Number<span class="req">*</span></label>
+          <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" maxlength="10" autocomplete="tel">
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="dob">
+          <label for="dob">Date of Birth<span class="req">*</span></label>
+          <input type="date" id="dob" name="dob">
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="gender">
+          <label>Gender<span class="req">*</span></label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="department">
+          <label for="department">Department<span class="req">*</span></label>
+          <select id="department" name="department">
+            <option value="">Select department</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+          </select>
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field" data-field="course">
+          <label for="course">Course<span class="req">*</span></label>
+          <select id="course" name="course">
+            <option value="">Select course</option>
+            <option>Web Development</option>
+            <option>Artificial Intelligence</option>
+            <option>Data Science</option>
+            <option>Cloud Computing</option>
+            <option>Cyber Security</option>
+            <option>UI/UX Design</option>
+          </select>
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field full" data-field="skills">
+          <label>Skills</label>
+          <div class="checkbox-row">
+            <label><input type="checkbox" name="skills" value="HTML/CSS"> HTML/CSS</label>
+            <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+            <label><input type="checkbox" name="skills" value="Python"> Python</label>
+            <label><input type="checkbox" name="skills" value="Java"> Java</label>
+            <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+            <label><input type="checkbox" name="skills" value="Communication"> Communication</label>
+          </div>
+          <span class="error-text"></span>
+        </div>
+
+        <div class="field full" data-field="address">
+          <label for="address">Address<span class="req">*</span></label>
+          <textarea id="address" name="address" placeholder="House no, street, city, state, PIN"></textarea>
+          <span class="error-text"></span>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">Submit Registration</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Reset Form</button>
+      </div>
+
+      <div class="banner success" id="successBanner">&#10003; Registration successful — added to the roster below.</div>
+    </form>
+  </section>
+
+  <section id="roster" aria-labelledby="roster-heading">
+    <span class="eyebrow">Admissions Register</span>
+    <h2 class="section-title" id="roster-heading">Registered Students</h2>
+    <p class="section-sub">Entries submitted through the form appear here instantly, no page reload.</p>
+
+    <div class="card register-card">
+      <div class="register-head">
+        <h3 style="font-size:1rem;color:var(--navy);">Roster</h3>
+        <span class="count-badge" id="countBadge">0 students registered</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Gender</th>
+              <th>Department</th>
+              <th>Course</th>
+              <th>Skills</th>
+              <th>DOB</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="rosterBody">
+            <tr class="empty-row"><td colspan="10">No students registered yet — submit the form above to add the first entry.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div><strong>ABC Training Institute</strong> — Skill &middot; Craft &middot; Career</div>
+    <div>&copy; 2026 ABC Training Institute. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('register-form');
+  const rosterBody = document.getElementById('rosterBody');
+  const countBadge = document.getElementById('countBadge');
+  const successBanner = document.getElementById('successBanner');
+  let students = [];
+  let nextId = 1;
+
+  function setError(fieldName, message){
+    const wrap = form.querySelector('[data-field="' + fieldName + '"]');
+    if(!wrap) return;
+    wrap.classList.toggle('invalid', !!message);
+    const errEl = wrap.querySelector('.error-text');
+    if(errEl) errEl.textContent = message || '';
+  }
+
+  function calcAge(dobStr){
+    const dob = new Date(dobStr);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if(m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    return age;
+  }
+
+  function validate(data){
+    let valid = true;
+
+    if(!data.fullName){
+      setError('fullName', 'Full name is required.'); valid = false;
+    } else { setError('fullName', ''); }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!data.email){
+      setError('email', 'Email is required.'); valid = false;
+    } else if(!emailPattern.test(data.email)){
+      setError('email', 'Enter a valid email address.'); valid = false;
+    } else { setError('email', ''); }
+
+    const mobilePattern = /^[0-9]{10}$/;
+    if(!data.mobile){
+      setError('mobile', 'Mobile number is required.'); valid = false;
+    } else if(!mobilePattern.test(data.mobile)){
+      setError('mobile', 'Enter exactly 10 digits.'); valid = false;
+    } else { setError('mobile', ''); }
+
+    if(!data.dob){
+      setError('dob', 'Date of birth is required.'); valid = false;
+    } else if(calcAge(data.dob) <= 18){
+      setError('dob', 'Age must be greater than 18.'); valid = false;
+    } else { setError('dob', ''); }
+
+    if(!data.gender){
+      setError('gender', 'Please select a gender.'); valid = false;
+    } else { setError('gender', ''); }
+
+    if(!data.department){
+      setError('department', 'Please select a department.'); valid = false;
+    } else { setError('department', ''); }
+
+    if(!data.course){
+      setError('course', 'Please select a course.'); valid = false;
+    } else { setError('course', ''); }
+
+    if(!data.address){
+      setError('address', 'Address is required.'); valid = false;
+    } else { setError('address', ''); }
+
+    setError('skills', '');
+
+    return valid;
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderRoster(){
+    if(students.length === 0){
+      rosterBody.innerHTML = '<tr class="empty-row"><td colspan="10">No students registered yet — submit the form above to add the first entry.</td></tr>';
+    } else {
+      rosterBody.innerHTML = students.map(function(s){
+        const skillsHtml = s.skills.length
+          ? s.skills.map(function(sk){ return '<span class="pill">' + escapeHtml(sk) + '</span>'; }).join('')
+          : '<span style="color:#9aa;">—</span>';
+        return '<tr>' +
+          '<td class="id-tag">#' + s.id + '</td>' +
+          '<td>' + escapeHtml(s.fullName) + '</td>' +
+          '<td>' + escapeHtml(s.email) + '</td>' +
+          '<td>' + escapeHtml(s.mobile) + '</td>' +
+          '<td>' + escapeHtml(s.gender) + '</td>' +
+          '<td>' + escapeHtml(s.department) + '</td>' +
+          '<td>' + escapeHtml(s.course) + '</td>' +
+          '<td>' + skillsHtml + '</td>' +
+          '<td>' + escapeHtml(s.dob) + '</td>' +
+          '<td>' + escapeHtml(s.address) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+    countBadge.textContent = students.length + (students.length === 1 ? ' student registered' : ' students registered');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    successBanner.classList.remove('show');
+
+    const genderChecked = form.querySelector('input[name="gender"]:checked');
+    const skillsChecked = Array.from(form.querySelectorAll('input[name="skills"]:checked')).map(function(cb){ return cb.value; });
+
+    const data = {
+      fullName: form.fullName.value.trim(),
+      email: form.email.value.trim(),
+      mobile: form.mobile.value.trim(),
+      dob: form.dob.value,
+      gender: genderChecked ? genderChecked.value : '',
+      department: form.department.value,
+      course: form.course.value,
+      skills: skillsChecked,
+      address: form.address.value.trim()
+    };
+
+    if(!validate(data)) return;
+
+    data.id = nextId++;
+    students.unshift(data);
+    renderRoster();
+
+    successBanner.classList.add('show');
+    form.reset();
+    ['fullName','email','mobile','dob','gender','department','course','skills','address'].forEach(function(f){ setError(f, ''); });
+
+    document.getElementById('roster').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    ['fullName','email','mobile','dob','gender','department','course','skills','address'].forEach(function(f){ setError(f, ''); });
+    successBanner.classList.remove('show');
+  });
+
+  renderRoster();
+})();
+</script>
+
+</body>
+</html>
